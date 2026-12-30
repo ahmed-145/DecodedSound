@@ -101,7 +101,7 @@ DATABASE_URL="postgresql://decodedsound:decodedsound_pass@localhost:5433/decoded
 GROQ_API_KEY=""        # translation (LLaMA 3.3 70B) + transcription (Whisper Large v3)
 
 # Security
-WORKER_SECRET="decodedsound_worker_secret_local"
+WORKER_SECRET=<generate-a-unique-random-secret>
 ADMIN_SECRET="decodedsound_admin_secret_local"
 ```
 
