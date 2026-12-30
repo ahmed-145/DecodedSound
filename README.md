@@ -18,7 +18,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![Groq LLaMA](https://img.shields.io/badge/Groq-LLaMA%203.3%2070B-F55036?style=flat-square)](https://groq.com)
 [![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?style=flat-square&logo=prisma)](https://prisma.io)
-[![KB Terms](https://img.shields.io/badge/KB-502%20terms-4ade80?style=flat-square)](#knowledge-base)
+[![KB Terms](https://img.shields.io/badge/KB-501%20terms-4ade80?style=flat-square)](#knowledge-base)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 </div>
@@ -53,6 +53,8 @@ Paste lyrics, upload audio, or drop a YouTube link → Get 4 panels of cultural 
 | 🔤 **Line-by-Line** | Every line annotated with slang flags + hover tooltips from the KB |
 | 📖 **Slang Dictionary** | Unknown terms the AI flagged, with confidence scores |
 | 🏙️ **Cultural Context** | 2-4 paragraph narrative explaining the Cape Flats world behind the lyrics |
+
+![Song page showing line-by-line translations and flagged terms for a sample song](docs/song-page.png)
 
 ### 3 Input Methods
 
@@ -97,7 +99,7 @@ YouTube auto-captions auto-translate Cape Flats Afrikaans to broken English: *"l
 
 ## Knowledge Base
 
-DecodedSound ships with **502 hand-curated slang terms** across 12 categories:
+The 502 rows in [the seed script](prisma/seed.ts) yield **501 distinct slang terms** across 12 categories. `wag` appears twice and the seed upserts by term.
 
 > Core SDK slang · Money & hustle · People & reputation · Streets & places · Substances · Violence & danger · Gang culture & loyalty · Emotions · Music terms · Lifestyle · Cape Malay vocabulary · Prison gang terminology
 
@@ -146,7 +148,7 @@ User translates song
 | `Song` | Lyrics, source URL, slug, input type |
 | `Translation` | 4-panel JSON output, confidence scores, AI model version |
 | `Job` | Async processing queue for audio/YouTube |
-| `KBEntry` | Approved slang terms (502 seeded) |
+| `KBEntry` | Approved slang terms (501 seeded) |
 | `KBCandidate` | AI-discovered terms pending review |
 | `Contribution` | Community-submitted terms |
 | `Rating` | 1-5 stars per song (IP-deduplicated, `@@unique`) |
@@ -198,7 +200,7 @@ app/
 │   └── spike-translate.ts          # Multi-language engine spike (runs without Next/DB)
 ├── prisma/
 │   ├── schema.prisma               # 8 models, 4 enums, @@unique constraints
-│   └── seed.ts                     # 502 curated SDK/Kaaps slang terms
+│   └── seed.ts                     # 501 curated SDK/Kaaps slang terms
 └── docs/
     ├── build-log.md                # Full build story — every bug, every decision
     ├── architecture.md             # System design, AI layer, DB schema
@@ -227,7 +229,7 @@ cp .env.example .env.local
 # 4. Start database
 docker compose up -d
 
-# 5. Run migrations + seed 502 KB terms
+# 5. Run migrations + seed 501 KB terms
 npx prisma migrate deploy
 npm run db:seed
 
@@ -247,6 +249,10 @@ npm run dev
 | `NEXT_PUBLIC_SITE_URL` | Prod (SEO) | Canonical/sitemap/OG base URL — e.g. `https://yourdomain.com` |
 
 ---
+
+## Limits
+
+The in-memory rate limiter tracks a sliding window per IP on each instance. Deploys and cold starts reset the counters. Requests spread across multiple instances can exceed the listed limits. Use a shared store such as Redis or Upstash to enforce one limit across instances.
 
 ## API Reference
 
@@ -295,7 +301,7 @@ git push origin main
 | Phase 1 — MVP (translate, audio, YouTube, library, KB) | ✅ Complete |
 | Phase 2 — English → SDK reverse translation | ✅ Complete (ahead of schedule) |
 | Admin panel + rate limiting | ✅ Complete (not in original PRD) |
-| KB seeded to 500+ terms | ✅ 502 terms |
+| KB seeded to 500+ terms | ✅ 501 terms |
 | Error handling — all 10 PRD §6 scenarios | ✅ Complete |
 | Mobile responsive polish | ✅ Complete |
 | Vercel + Supabase deployment config | ✅ Complete |

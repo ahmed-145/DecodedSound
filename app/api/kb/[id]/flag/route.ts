@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { shouldDowngradeTerm } from '@/lib/flags'
 
 export async function POST(
     req: NextRequest,
@@ -20,7 +21,7 @@ export async function POST(
 
     // PRD US-12: 3+ flags auto-downgrade entry to Unverified
     const flagCount = await prisma.flag.count({ where: { kbEntryId: id } })
-    if (flagCount >= 3 && entry.isApproved) {
+    if (shouldDowngradeTerm(entry.isApproved, flagCount)) {
         await prisma.kBEntry.update({
             where: { id },
             data: { isApproved: false },

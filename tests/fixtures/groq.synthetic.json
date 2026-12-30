@@ -1,0 +1,8 @@
+{
+  "choices": [{
+    "message": {
+      "role": "assistant",
+      "content": "{\"plainTranslation\":\"Wait for me at the corner. My friends are coming. We are going home.\",\"lineByLine\":[{\"original\":\"Wag vir my by die hoek\",\"translation\":\"Wait for me at the corner\",\"flaggedTerms\":[\"Wag\"]},{\"original\":\"Die mandem kom\",\"translation\":\"My friends are coming\",\"flaggedTerms\":[\"mandem\"]},{\"original\":\"Ons gaan huis toe\",\"translation\":\"We are going home\",\"flaggedTerms\":[]}],\"culturalContext\":\"The speaker is meeting friends before heading home.\",\"unknownTerms\":[],\"genreConfidence\":0.88,\"overallConfidence\":0.94}"
+    }
+  }]
+}
