@@ -19,7 +19,7 @@
 [![Groq LLaMA](https://img.shields.io/badge/Groq-LLaMA%203.3%2070B-F55036?style=flat-square)](https://groq.com)
 [![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?style=flat-square&logo=prisma)](https://prisma.io)
 [![KB Terms](https://img.shields.io/badge/KB-501%20terms-4ade80?style=flat-square)](#knowledge-base)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-yellow?style=flat-square)](LICENSE)
 
 </div>
 
