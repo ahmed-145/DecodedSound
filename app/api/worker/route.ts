@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
@@ -16,18 +17,13 @@ import { prisma } from '@/lib/prisma'
 // Vercel cron: GET /api/worker
 // In vercel.json: { "crons": [{ "path": "/api/worker", "schedule": "* * * * *" }] }
 export async function GET(req: NextRequest) {
-    // Protect cron endpoint
-    // BUG-9: Vercel cron sends an Authorization header, not x-worker-secret.
-    // The actual Vercel cron OIDC token is in Authorization: Bearer <token>.
-    // Our custom header check is fine for an extra layer, but we also need to allow
-    // the Vercel-originated cron call. Fix: also allow requests from Vercel's cron
-    // by checking the Authorization header Vercel sends automatically.
-    const secret = req.headers.get('x-worker-secret')
-    const authHeader = req.headers.get('authorization') ?? ''
-    // Vercel cron sends `authorization: Bearer <OIDC token>` — treat presence as valid from Vercel infra
-    const isVercelCron = authHeader.startsWith('Bearer ')
-    if (process.env.NODE_ENV === 'production' && secret !== process.env.WORKER_SECRET && !isVercelCron) {
-        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const secret = process.env.WORKER_SECRET
+    const token = req.headers.get('authorization')?.match(/^Bearer (\S+)$/i)?.[1]
+
+    // Compare fixed-size digests even when the token and secret differ in length.
+    const digest = (value: string) => createHash('sha256').update(value).digest()
+    if (!secret || !token || !timingSafeEqual(digest(token), digest(secret))) {
+        return new NextResponse(null, { status: 401 })
     }
 
     // Grab up to 5 pending jobs
